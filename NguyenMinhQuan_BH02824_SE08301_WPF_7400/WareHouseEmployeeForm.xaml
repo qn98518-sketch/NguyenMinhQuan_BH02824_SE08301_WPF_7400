@@ -1,0 +1,497 @@
+﻿<Window x:Class="NguyenMinhQuan_BH02824_SE08301_WPF_7400.WareHouseEmployeeForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NguyenMinhQuan_BH02824_SE08301_WPF_7400"
+        mc:Ignorable="d"
+                        WindowStartupLocation="CenterScreen"
+ResizeMode="NoResize"
+        Title="WareHouseEmployeeForm" Height="822" Width="1550">
+    <Window.Resources>
+        <Style TargetType="ListViewItem">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="Bd"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="6">
+                            <GridViewRowPresenter
+                        Content="{TemplateBinding Content}"
+                        Columns="{Binding Path=View.Columns,
+                                  RelativeSource={RelativeSource AncestorType=ListView}}" />
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <!-- Hover -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="Background"
+                                Value="#EEF2FF"/>
+                            </Trigger>
+
+                            <!-- Selected -->
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="Background"
+                                Value="#4F46E5"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="GridViewColumnHeader">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="Background" Value="#F3F4F6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+
+                        <StackPanel>
+                            <TextBlock Text="{TemplateBinding Header}"
+                               Margin="15,10"
+                               Foreground="Gray"/>
+                            <Border x:Name="Indicator"
+                            Height="3"
+                            Background="Transparent"/>
+                        </StackPanel>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Indicator" Property="Background" Value="#4F46E5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+    <Grid Margin="0,10,0,15">
+        <Grid.Background>
+            <ImageBrush ImageSource="C:\Users\Admin\OneDrive\Tài liệu\Database_Design\NguyenMinhQuan_BH02824_SE08301_WPF_7400\NguyenMinhQuan_BH02824_SE08301_WPF_7400\Assets\a2.jpg.jpg"
+            Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <Border CornerRadius="16"
+Background="White"
+Padding="30" Margin="10,135,10,10"/>
+
+        <Grid>
+            <Label Content="Warehouse Employee Form"
+                   FontSize="48"
+                   FontWeight="Bold"
+                   Margin="526,30,526,676"/>
+            <TabControl Background="White"
+BorderBrush="#DDD"
+BorderThickness="0"
+Padding="5" Margin="34,159,34,10">
+                <TabItem Header="Account">
+                    <Grid Background="#FFE5E5E5" Height="534">
+                        <!-- Username -->
+                        <TextBox x:Name="txtUsername"
+          Height="38"
+          Margin="121,105,0,391"
+          Padding="10"
+          FontSize="14"
+          Background="#EEF1F6"
+          BorderThickness="0" HorizontalAlignment="Left" Width="224" />
+                        <TextBox x:Name="txtPassword"
+                        Height="38"
+                        Margin="121,176,0,320"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="224" />
+                        <Label x:Name="lblUserbame" Content="Username" HorizontalAlignment="Left" Margin="26,110,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Label x:Name="lblPassword" Content="Password" HorizontalAlignment="Left" Margin="26,181,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtId"
+                            Height="38"
+                            Margin="121,248,0,248"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="224" />
+                        <TextBox x:Name="txtFullName"
+                            Height="38"
+                            Margin="121,323,0,173"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="224" />
+                        <Label x:Name="lblId" Content="ID" HorizontalAlignment="Left" Margin="26,0,0,0" VerticalAlignment="Center" FontSize="14"/>
+                        <Label x:Name="lblFullName" Content="Full name" HorizontalAlignment="Left" Margin="26,328,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Label x:Name="lblDoB" Content="Date of Birth" HorizontalAlignment="Left" Margin="26,400,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtAddress"
+                            Height="38"
+                            Margin="496,105,0,391"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="313" />
+                        <Label x:Name="lblAddress" Content="Address" HorizontalAlignment="Left" Margin="392,110,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtEmail"
+                            Height="38"
+                            Margin="500,176,0,320"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="309" />
+                        <TextBox x:Name="txtPhone"
+                            Height="38"
+                            Margin="523,248,0,248"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="286" />
+                        <Label x:Name="lblAddress_Copy" Content="Email" HorizontalAlignment="Left" Margin="392,181,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Label x:Name="lblPhone" Content="Phone number" HorizontalAlignment="Left" Margin="392,0,0,0" VerticalAlignment="Center" FontSize="14"/>
+                        <TextBox x:Name="txtIdCard"
+                            Height="38"
+                            Margin="500,323,0,173"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="309" />
+                        <Label x:Name="lblIdCard" Content="ID card" HorizontalAlignment="Left" Margin="395,328,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <DatePicker x:Name="dpDoB" Height="38"
+Margin="121,395,0,101"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Left" Width="224"/>
+                        <Image x:Name="imgAvatar" HorizontalAlignment="Left" Height="306" Margin="1029,105,0,0" VerticalAlignment="Top" Width="280"/>
+                        <Button Content="Clear" 
+                            Height="40"
+                            Background="#4F46E5"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0" Margin="306,461,1020,33" Click="btnClearAccount_Click"/>
+                        <Button Content="Update" 
+                            Height="40"
+                            Background="#4F46E5"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0" Margin="486,461,840,33" Click="btnUpdateAccount_Click"/>
+                        <Label Content="Account" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30" Margin="0,10,0,0" VerticalAlignment="Top"/>
+                        <Button Content="Change Aavatar" 
+                            Height="40"
+                            Background="#4F46E5"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0" Margin="1100,456,226,38" Click="btnChangeAvt_Click"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Import Management" Margin="03,0,0,0" HorizontalAlignment="Left" Width="139">
+                    <Grid Background="#FFE5E5E5" Height="534">
+                        <Label Content="Import Management" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30" Margin="0,10,0,0" VerticalAlignment="Top"/>
+                        <Label x:Name="lblCusDetail_Copy5" Content="Distributor ID" HorizontalAlignment="Left" Margin="26,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportDistributor"
+                        Height="38"
+                        Margin="121,63,0,433"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="298" />
+                        <ListView x:Name="lvDisIm1"
+                        Margin="26,123,0,267"
+                        BorderThickness="0"
+                        Background="White"
+                        SelectionMode="Single" HorizontalAlignment="Left" Width="393" SelectionChanged="lvDisIm1_SelectionChanged">
+
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Full name"
+                                    Width="200"
+                                    DisplayMemberBinding="{Binding disName}" />
+
+                                    <GridViewColumn Header="Distributor ID"
+                                    Width="200"
+                                    DisplayMemberBinding="{Binding disId}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Label x:Name="lblCusDetail_Copy7" Content="Import ID" HorizontalAlignment="Left" Margin="456,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportId"
+                        Height="38"
+                        Margin="565,63,0,433"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="323" />
+                        <DatePicker x:Name="dpImportDate" Height="38"
+                        Margin="565,123,0,373"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="323"/>
+                        <Label x:Name="lblCusDetail_Copy8" Content="Import date" HorizontalAlignment="Left" Margin="456,128,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Label x:Name="lblCusDetail_Copy9" Content="Total import price" HorizontalAlignment="Left" Margin="456,187,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportTotalPrice"
+                        Height="38"
+                        Margin="0,182,0,314"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Center" Width="304" />
+                        <Button Content="Add" 
+                        Height="40"
+                        Background="#4F46E5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0" Margin="456,288,870,206" Click="btnImportAdd_Click"/>
+                        <Button Content="Clear" 
+                        Height="40"
+                        Background="#4F46E5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0" Margin="742,288,584,206" Click="btnImportClear_Click"/>
+                        <Button Content="Update" 
+                        Height="40"
+                        Background="#4F46E5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0" Margin="456,350,870,144" Click="btnImportUpdate_Click"/>
+                        <Button Content="Delete" 
+                        Height="40"
+                        Background="#4F46E5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0" Margin="742,350,584,144" Click="btnImportDelete_Click"/>
+                        <ComboBox x:Name="cmbSortImport" Height="38"
+                        Margin="1046,63,0,433"
+                        Padding="10"
+                        FontSize="14"
+                        Background="White"
+                        BorderThickness="2" HorizontalAlignment="Left" Width="352" SelectionChanged="cmbSortImport_SelectionChanged"/>
+                        <Label x:Name="lblSortBillDe_Copy1" Content="Sort by" HorizontalAlignment="Left" Margin="954,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Button Content="Search" 
+                        Height="40"
+                        Background="#4F46E5"
+                        Foreground="White"
+                        FontWeight="Bold"
+                        BorderThickness="0" Margin="954,123,372,371" Click="btnImportSearch_Click"/>
+                        <TextBox x:Name="txtSearchImport"
+                        Height="38"
+                        Margin="1116,123,0,373"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="282" />
+                        <ListView x:Name="lvImport"
+                        Margin="1005,187,74,40"
+                        BorderThickness="0"
+                        Background="White"
+                        SelectionMode="Single" SelectionChanged="lvImport_SelectionChanged" >
+
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Total import price"
+                                    Width="200"
+                                    DisplayMemberBinding="{Binding totalImportPrice}" />
+
+                                    <GridViewColumn Header="Import ID"
+                                    Width="200"
+                                    DisplayMemberBinding="{Binding importId}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Label x:Name="lblMaxImport" Content="Max" HorizontalAlignment="Left" Margin="1116,127,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtMaxImport"
+                            Height="38"
+                            Margin="1162,124,0,372"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="120" />
+                        <Label x:Name="lblMinImport" Content="Min" HorizontalAlignment="Left" Margin="1301,127,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtMinImport"
+                            Height="38"
+                            Margin="1342,124,0,372"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="120" />
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Import Detail Management" Margin="3,0,0,1" HorizontalAlignment="Left" Width="174">
+                    <Grid Background="#FFE5E5E5" Height="534">
+                        <Label Content="Import Detail Management" HorizontalAlignment="Center" FontWeight="Bold" FontSize="30" Margin="0,10,0,0" VerticalAlignment="Top"/>
+                        <Label x:Name="lblDisIDim" Content="Product ID" HorizontalAlignment="Left" Margin="26,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportDetailProduct"
+Height="38"
+Margin="121,63,0,433"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Left" Width="298" />
+                        <ListView x:Name="lvProIm"
+Margin="26,123,0,267"
+BorderThickness="0"
+Background="White"
+SelectionMode="Single"  HorizontalAlignment="Left" Width="393" SelectionChanged="lvProIm_SelectionChanged">
+
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Full name"
+            Width="200"
+            DisplayMemberBinding="{Binding productName}" />
+
+                                    <GridViewColumn Header="Product ID"
+            Width="200"
+            DisplayMemberBinding="{Binding productId}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Label x:Name="lblEmIDim" Content="Import ID" HorizontalAlignment="Left" Margin="26,294,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportDetailImportId"
+Height="38"
+Margin="121,289,0,207"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Left" Width="298" />
+                        <ListView x:Name="lvImportIm"
+Margin="26,350,0,40"
+BorderThickness="0"
+Background="White"
+SelectionMode="Single" HorizontalAlignment="Left" Width="393" SelectionChanged="lvImportIm_SelectionChanged">
+
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Total import price"
+            Width="200"
+            DisplayMemberBinding="{Binding totalImportPrice}" />
+
+                                    <GridViewColumn Header="Import ID"
+            Width="200"
+            DisplayMemberBinding="{Binding importId}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Label x:Name="lblImID" Content="Import detail ID" HorizontalAlignment="Left" Margin="456,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportDetailId"
+Height="38"
+Margin="565,63,0,433"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Left" Width="323" />
+                        <Label x:Name="lblImDate" Content="Quantity" HorizontalAlignment="Left" Margin="456,128,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Label x:Name="lblImTotalPri" Content="Import price" HorizontalAlignment="Left" Margin="456,187,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtImportDetailPrice"
+Height="38"
+Margin="0,182,0,314"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Center" Width="304" />
+                        <Button Content="Add" 
+Height="40"
+Background="#4F46E5"
+Foreground="White"
+FontWeight="Bold"
+BorderThickness="0" Margin="456,288,870,206" Click="btnImportDetailAdd_Click"/>
+                        <Button Content="Clear" 
+Height="40"
+Background="#4F46E5"
+Foreground="White"
+FontWeight="Bold"
+BorderThickness="0" Margin="742,288,584,206" Click="btnImportDetailClear_Click"/>
+                        <Button Content="Update" 
+Height="40"
+Background="#4F46E5"
+Foreground="White"
+FontWeight="Bold"
+BorderThickness="0" Margin="456,350,870,144" Click="btnImportDetailUpdate_Click"/>
+                        <Button Content="Delete" 
+Height="40"
+Background="#4F46E5"
+Foreground="White"
+FontWeight="Bold"
+BorderThickness="0" Margin="742,350,584,144" Click="btnImportDetailDelete_Click"/>
+                        <ComboBox x:Name="cmbSortImportDetail" Height="38"
+Margin="1046,63,0,433"
+Padding="10"
+FontSize="14"
+Background="White"
+BorderThickness="2" HorizontalAlignment="Left" Width="352" SelectionChanged="cmbSortImportDetail_SelectionChanged"/>
+                        <Label x:Name="lblSortImDe" Content="Sort by" HorizontalAlignment="Left" Margin="954,68,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <Button Content="Search" 
+Height="40"
+Background="#4F46E5"
+Foreground="White"
+FontWeight="Bold"
+BorderThickness="0" Margin="954,123,372,371" Click="btnImportDetailSearch_Click"/>
+                        <TextBox x:Name="txtSearchImportDetail"
+Height="38"
+Margin="1116,123,0,373"
+Padding="10"
+FontSize="14"
+Background="#EEF1F6"
+BorderThickness="0" HorizontalAlignment="Left" Width="282" />
+                        <ListView x:Name="lvImportDetail"
+Margin="1005,187,74,40"
+BorderThickness="0"
+Background="White"
+SelectionMode="Single" SelectionChanged="lvImportDetail_SelectionChanged">
+
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Import price"
+            Width="200"
+            DisplayMemberBinding="{Binding importPrice}" />
+
+                                    <GridViewColumn Header="Import detail ID"
+            Width="200"
+            DisplayMemberBinding="{Binding importDetailId}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <TextBox x:Name="txtImportDetailQuantity"
+                        Height="38"
+                        Margin="565,124,0,372"
+                        Padding="10"
+                        FontSize="14"
+                        Background="#EEF1F6"
+                        BorderThickness="0" HorizontalAlignment="Left" Width="323" />
+                        <Label x:Name="lblMaxImportDetail" Content="Max" HorizontalAlignment="Left" Margin="1116,128,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtMaxImportDetail"
+                            Height="38"
+                            Margin="1169,123,0,373"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="106" />
+                        <Label x:Name="lblMinImportDetail_" Content="Min" HorizontalAlignment="Left" Margin="1295,129,0,0" VerticalAlignment="Top" FontSize="14"/>
+                        <TextBox x:Name="txtMinImportDetail"
+                            Height="38"
+                            Margin="1356,123,0,373"
+                            Padding="10"
+                            FontSize="14"
+                            Background="#EEF1F6"
+                            BorderThickness="0" HorizontalAlignment="Left" Width="106" />
+                    </Grid>
+                </TabItem>
+            </TabControl>
+            <Button Content="Log out" 
+                Height="40"
+                Background="#4F46E5"
+                Foreground="White"
+                FontWeight="Bold"
+                BorderThickness="0" Margin="1365,10,10,0" VerticalAlignment="Top" Click="Button_Click"/>
+        </Grid>
+    </Grid>
+</Window>
